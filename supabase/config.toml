@@ -1,0 +1,60 @@
+# Lomra — Supabase local development config.
+# `project_id` is the name of the local Docker stack, not the hosted project ref.
+project_id = "lomra"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[db.pooler]
+enabled = false
+port = 54329
+pool_mode = "transaction"
+
+[studio]
+enabled = true
+port = 54323
+
+# Catches outbound mail locally so signup flows can be tested without a provider.
+[inbucket]
+enabled = true
+port = 54324
+
+[storage]
+enabled = true
+file_size_limit = "5MiB"
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3000"
+additional_redirect_urls = ["https://127.0.0.1:3000"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+enable_signup = true
+enable_anonymous_sign_ins = false
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = false
+
+# Ghana is a phone-first market; SMS OTP is the likely primary sign-in method.
+# Left disabled until a provider (and its cost) is agreed.
+[auth.sms]
+enable_signup = false
+enable_confirmations = false
+
+[realtime]
+enabled = true
+
+[analytics]
+enabled = false

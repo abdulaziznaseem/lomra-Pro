@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+ * Lomra design system
+ *
+ * Tailwind v4 is configured in CSS, not tailwind.config.ts. Everything declared
+ * in @theme becomes a utility: --color-terracotta-500 → bg-terracotta-500,
+ * --font-display → font-display, --breakpoint-xs → xs:.
+ *
+ * Palette: terracotta (primary/action), forest (secondary/success),
+ * gold (accent/highlight), cream (surface), ink (text).
+ * ------------------------------------------------------------------------- */
+
+@theme {
+  /* -- Breakpoints ------------------------------------------------------- */
+  /* Mobile-first: unprefixed styles target ~360px Android, the common device
+     in Accra. `xs` exists for the narrowest phones; the rest are Tailwind's. */
+  --breakpoint-xs: 22.5rem; /* 360px */
+  --breakpoint-sm: 40rem; /*  640px */
+  --breakpoint-md: 48rem; /*  768px */
+  --breakpoint-lg: 64rem; /* 1024px */
+  --breakpoint-xl: 80rem; /* 1280px */
+  --breakpoint-2xl: 96rem; /* 1536px */
+
+  /* -- Terracotta: primary actions, price tags, active nav ---------------- */
+  --color-terracotta-50: #fbf0eb;
+  --color-terracotta-100: #f5dcd1;
+  --color-terracotta-200: #e9b79f;
+  --color-terracotta-300: #dc916e;
+  --color-terracotta-400: #ce7249;
+  --color-terracotta-500: #bf5a33;
+  --color-terracotta-600: #a24728;
+  --color-terracotta-700: #813721;
+  --color-terracotta-800: #61291a;
+  --color-terracotta-900: #431c12;
+
+  /* -- Forest: secondary actions, "available" and success states ---------- */
+  --color-forest-50: #edf3ef;
+  --color-forest-100: #d2e3d8;
+  --color-forest-200: #a5c6b2;
+  --color-forest-300: #74a78b;
+  --color-forest-400: #4b8968;
+  --color-forest-500: #2f6b4c;
+  --color-forest-600: #25573d;
+  --color-forest-700: #1d442f;
+  --color-forest-800: #163323;
+  --color-forest-900: #0e2117;
+
+  /* -- Gold: ratings, badges, sparing highlights -------------------------- */
+  --color-gold-50: #fdf6e5;
+  --color-gold-100: #f9e9be;
+  --color-gold-200: #f1d284;
+  --color-gold-300: #e5b84c;
+  --color-gold-400: #d6a02a;
+  --color-gold-500: #b9861d;
+  --color-gold-600: #966a16;
+  --color-gold-700: #745114;
+  --color-gold-800: #533a12;
+  --color-gold-900: #35250d;
+
+  /* -- Cream: page and card surfaces -------------------------------------- */
+  --color-cream-50: #fefcf8;
+  --color-cream-100: #faf4ea;
+  --color-cream-200: #f2e7d4;
+  --color-cream-300: #e7d6bc;
+  --color-cream-400: #d8c09e;
+  --color-cream-500: #c4a67c;
+
+  /* -- Ink: text and borders ---------------------------------------------- */
+  --color-ink-50: #f6f5f3;
+  --color-ink-100: #e8e5e1;
+  --color-ink-200: #cfc9c1;
+  --color-ink-300: #ada49a;
+  --color-ink-400: #857b70;
+  --color-ink-500: #675e54;
+  --color-ink-600: #4e4740;
+  --color-ink-700: #3a352f;
+  --color-ink-800: #2c2823;
+  --color-ink-900: #24201c;
+  --color-ink-950: #16130f;
+
+  /* -- Semantic aliases --------------------------------------------------- */
+  --color-surface: var(--color-cream-100);
+  --color-surface-raised: var(--color-cream-50);
+  --color-border-subtle: var(--color-cream-300);
+  --color-content: var(--color-ink-900);
+  --color-content-muted: var(--color-ink-500);
+
+  /* -- Type --------------------------------------------------------------- */
+  /* Display: Cormorant Garamond — book titles, headings.
+     Body: Alegreya Sans — everything else. Both loaded in app/layout.tsx. */
+  --font-display: var(--font-cormorant-garamond), ui-serif, Georgia, serif;
+  --font-sans: var(--font-alegreya-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* -- Radii and elevation ------------------------------------------------ */
+  --radius-card: 0.75rem;
+  --radius-pill: 9999px;
+  --shadow-card: 0 1px 2px rgb(36 32 28 / 0.06), 0 4px 12px rgb(36 32 28 / 0.05);
+}
+
+@layer base {
+  html {
+    /* Stops iOS Safari inflating text in landscape. */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-content);
+    font-family: var(--font-sans);
+    /* Room for the fixed bottom nav plus the home indicator. */
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  /* Tap targets stay comfortable on a phone. */
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-terracotta-500);
+    outline-offset: 2px;
+  }
+}
